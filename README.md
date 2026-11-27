@@ -161,7 +161,7 @@ spec:
     spec:
       containers:
         - name: pve-metrics-exporter
-          image: ghcr.io/drumandbytes/pve-metrics-exporter:1.0.0
+          image: ghcr.io/drumandbytes/pve-metrics-exporter:1.2.2   # pin the release you run
           ports:
             - containerPort: 9221
           env:
