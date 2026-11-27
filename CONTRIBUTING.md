@@ -6,7 +6,7 @@ Releases are automated with [release-please](https://github.com/googleapis/relea
 It reads the commit history on `main`, keeps a rolling **release PR** with the next
 version + `CHANGELOG.md`, and on merge tags `vX.Y.Z` + creates the GitHub Release.
 `build.yml` then publishes the matching multi-arch image:
-`ghcr.io/drumandbytes/pve-metrics-exporter:X.Y.Z` and `:X.Y` (immutable — there is
+`ghcr.io/drumandbytes/pve-metrics-exporter:X.Y.Z` and `:X.Y` (immutable, there is
 no floating `:1`; `:latest` tracks `main` separately).
 
 **Squash-merge every PR** with a
@@ -22,4 +22,4 @@ no floating `:1`; `:latest` tracks `main` separately).
 Dependabot prefixes Go and base-image bumps `fix(deps):` (→ patch release + new
 image) and action bumps `ci(deps):` (CI only, no release).
 
-Don't hand-edit `CHANGELOG.md` or tags — release-please owns them.
+Don't hand-edit `CHANGELOG.md` or tags, release-please owns them.
