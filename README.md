@@ -99,7 +99,7 @@ Prometheus convention bakes the unit into the metric name itself (see `node_expo
 
 `cpu_temp`/`gpu_temp`/`nvme_temp` are best-effort convenience picks out of `temperatures` (the full list is always included too), the same object shape either way. They're `null` when nothing matching was found, e.g. a node with no `lm-sensors` configured, or no discrete GPU.
 
-`critical`/`critical_percent` are omitted (not present, not `null`) when the sensor chip doesn't report a usable threshold at all; an ACPI thermal zone typically has neither `_crit` nor `_max`. A sentinel-like implausible value some NVMe firmwares report for an unimplemented threshold (seen in the wild: `65261.85`) is also rejected rather than surfaced as if it meant something. `critical_percent` is always computed from the raw Celsius reading regardless of `temperature_unit`, Celsius and Fahrenheit don't share a zero point, so a ratio computed after converting to Fahrenheit would not match the same ratio in Celsius.
+`critical`/`critical_percent` are omitted (not present, not `null`) when the sensor chip doesn't report a usable threshold at all; an ACPI thermal zone typically has neither `_crit` nor `_max`. A sentinel-like implausible value some NVMe firmwares report for an unimplemented threshold (seen in the wild: `65261.85`) is also rejected rather than surfaced as if it meant something. `critical_percent` is always computed from the raw Celsius reading regardless of `temperature_unit`; Celsius and Fahrenheit don't share a zero point, so a ratio computed after converting to Fahrenheit would not match the same ratio in Celsius.
 
 ## `/metrics`
 

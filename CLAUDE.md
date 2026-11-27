@@ -14,7 +14,7 @@ pve-metrics-exporter is a small Go exporter for Proxmox VE, serving two outputs,
 
 `TEMPERATURE_UNIT` only affects `/api/summary`; `/metrics` always exposes both `_celsius` and `_fahrenheit` series unconditionally (Prometheus convention bakes units into the metric name, so it can't be toggled without breaking saved panels). Full rationale in README.
 
-See [README.md](README.md) for the config var table, `/api/summary` response shape, and full `/metrics` metric list, don't duplicate it here.
+See [README.md](README.md) for the config var table, `/api/summary` response shape, and full `/metrics` metric list; don't duplicate it here.
 
 ## Build / test / run
 
@@ -29,5 +29,5 @@ CI (`.github/workflows/validate.yml`) gates on the `drumandbytes/reusable-action
 
 ## Conventions
 
-- Commits: Conventional Commits (`feat:`, `fix:`, `chore:`, …), `release-please` reads them for versioning/changelog. No `Co-Authored-By` trailers.
+- Commits: Conventional Commits (`feat:`, `fix:`, `chore:`, …); `release-please` reads them for versioning/changelog. No `Co-Authored-By` trailers.
 - Requires a real Proxmox host + API token to exercise end-to-end (see README's "Proxmox API token" section); there's no mock/fixture server in this repo, so manual testing against `/api/summary` and `/metrics` needs `PROXMOX_URL`/`PROXMOX_TOKEN` pointed at an actual cluster.
