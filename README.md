@@ -64,7 +64,7 @@ All configuration is via environment variables:
 
 ### Why isn't `TEMPERATURE_UNIT` global?
 
-Prometheus convention bakes the unit into the metric name itself (see `node_exporter`'s `node_hwmon_temp_celsius`), specifically so a dashboard or alert built against that name never has to guess what unit it holds. Toggling it via an env var would mean either lying about the metric's name or renaming it out from under someone's saved panel the moment they flip the setting. So `/metrics` always exposes **both** `pve_node_temperature_celsius` and `pve_node_temperature_fahrenheit`, unconditionally, side by side, nothing to configure, nothing that can break. `TEMPERATURE_UNIT` only affects the convenience fields in `/api/summary`'s JSON, which is meant for direct human-facing display (e.g. a Glance widget), where a single configured unit is exactly what you want.
+Prometheus convention bakes the unit into the metric name itself (see `node_exporter`'s `node_hwmon_temp_celsius`), specifically so a dashboard or alert built against that name never has to guess what unit it holds. Toggling it via an env var would mean either lying about the metric's name or renaming it out from under someone's saved panel the moment they flip the setting. So `/metrics` always exposes **both** `pve_node_temperature_celsius` and `pve_node_temperature_fahrenheit`, unconditionally, side by side; nothing to configure, nothing that can break. `TEMPERATURE_UNIT` only affects the convenience fields in `/api/summary`'s JSON, which is meant for direct human-facing display (e.g. a Glance widget), where a single configured unit is exactly what you want.
 
 ## `/api/summary` response shape
 
@@ -99,7 +99,7 @@ Prometheus convention bakes the unit into the metric name itself (see `node_expo
 
 `cpu_temp`/`gpu_temp`/`nvme_temp` are best-effort convenience picks out of `temperatures` (the full list is always included too), the same object shape either way. They're `null` when nothing matching was found, e.g. a node with no `lm-sensors` configured, or no discrete GPU.
 
-`critical`/`critical_percent` are omitted (not present, not `null`) when the sensor chip doesn't report a usable threshold at all, an ACPI thermal zone typically has neither `_crit` nor `_max`. A sentinel-like implausible value some NVMe firmwares report for an unimplemented threshold (seen in the wild: `65261.85`) is also rejected rather than surfaced as if it meant something. `critical_percent` is always computed from the raw Celsius reading regardless of `temperature_unit`, Celsius and Fahrenheit don't share a zero point, so a ratio computed after converting to Fahrenheit would not match the same ratio in Celsius.
+`critical`/`critical_percent` are omitted (not present, not `null`) when the sensor chip doesn't report a usable threshold at all; an ACPI thermal zone typically has neither `_crit` nor `_max`. A sentinel-like implausible value some NVMe firmwares report for an unimplemented threshold (seen in the wild: `65261.85`) is also rejected rather than surfaced as if it meant something. `critical_percent` is always computed from the raw Celsius reading regardless of `temperature_unit`, Celsius and Fahrenheit don't share a zero point, so a ratio computed after converting to Fahrenheit would not match the same ratio in Celsius.
 
 ## `/metrics`
 
