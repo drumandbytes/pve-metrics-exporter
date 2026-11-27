@@ -22,7 +22,7 @@ Both are served from one shared, short-TTL cache, so polling both concurrently d
 
 ## Why
 
-Proxmox's `sensorsOutput` field (from `/nodes/{node}/status`) embeds the raw `sensors -j` (lm-sensors) output as a JSON-encoded *string*, not a nested object, most tools that consume the Proxmox API skip it because of that extra parsing step. This exporter does the parsing once, server-side, and exposes clean values either way you want them.
+Proxmox's `sensorsOutput` field (from `/nodes/{node}/status`) embeds the raw `sensors -j` (lm-sensors) output as a JSON-encoded *string*, not a nested object. Most tools that consume the Proxmox API skip it because of that extra parsing step. This exporter does the parsing once, server-side, and exposes clean values either way you want them.
 
 ## Running it
 
@@ -43,7 +43,7 @@ curl http://localhost:9221/metrics
 
 ### Proxmox API token
 
-Create one in the Proxmox web UI under *Datacenter → Permissions → API Tokens*. The token needs read access to `/`, `/nodes`, and whatever storage/VM paths you want reflected (`PVEAuditor` role is enough, this exporter never writes anything). Uncheck "Privilege Separation" only if you want the token to inherit the user's full permissions instead of managing them separately.
+Create one in the Proxmox web UI under *Datacenter → Permissions → API Tokens*. The token needs read access to `/`, `/nodes`, and whatever storage/VM paths you want reflected (`PVEAuditor` role is enough; this exporter never writes anything). Uncheck "Privilege Separation" only if you want the token to inherit the user's full permissions instead of managing them separately.
 
 `PROXMOX_TOKEN` is the full `Authorization` header value, e.g. `PVEAPIToken=user@pve!tokenid=uuid-secret-here`.
 
@@ -60,7 +60,7 @@ All configuration is via environment variables:
 | `LISTEN_ADDR` | `:9221` | Address/port the exporter listens on |
 | `CACHE_TTL` | `15s` | How long a fetched result is reused before hitting the Proxmox API again |
 | `CACHE_MAX_STALE` | `5m` | If a refresh fails, how long a previously-cached result keeps being served before the error is surfaced instead |
-| `TEMPERATURE_UNIT` | `celsius` | `celsius` or `fahrenheit` — affects **`/api/summary` only**. See below. |
+| `TEMPERATURE_UNIT` | `celsius` | `celsius` or `fahrenheit`, affects **`/api/summary` only**. See below. |
 
 ### Why isn't `TEMPERATURE_UNIT` global?
 
