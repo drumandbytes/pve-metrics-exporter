@@ -60,7 +60,7 @@ All configuration is via environment variables:
 | `LISTEN_ADDR` | `:9221` | Address/port the exporter listens on |
 | `CACHE_TTL` | `15s` | How long a fetched result is reused before hitting the Proxmox API again |
 | `CACHE_MAX_STALE` | `5m` | If a refresh fails, how long a previously-cached result keeps being served before the error is surfaced instead |
-| `TEMPERATURE_UNIT` | `celsius` | `celsius` or `fahrenheit`, affects **`/api/summary` only**. See below. |
+| `TEMPERATURE_UNIT` | `celsius` | `celsius` or `fahrenheit`; affects **`/api/summary` only**. See below. |
 
 ### Why isn't `TEMPERATURE_UNIT` global?
 

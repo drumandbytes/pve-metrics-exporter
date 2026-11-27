@@ -22,4 +22,4 @@ no floating `:1`; `:latest` tracks `main` separately).
 Dependabot prefixes Go and base-image bumps `fix(deps):` (→ patch release + new
 image) and action bumps `ci(deps):` (CI only, no release).
 
-Don't hand-edit `CHANGELOG.md` or tags, release-please owns them.
+Don't hand-edit `CHANGELOG.md` or tags; release-please owns them.
